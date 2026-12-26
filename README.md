@@ -28,6 +28,7 @@ steps:
 - uses: roots/setup-trellis-cli@v1
   with:
     ansible-vault-password: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+    galaxy-install: false # not needed for deploys
     repo-token: ${{ secrets.GITHUB_TOKEN }}
 - run: trellis deploy production
 ```
@@ -84,6 +85,12 @@ Whether to automatically run the `trellis galaxy install` command to install
 Ansible Galaxy roles.
 
 **Default**: `true`
+
+Deploys don't use Galaxy roles, so set this to `false` if your workflow only runs
+`trellis deploy`. Deploys will be faster and won't fail when Ansible Galaxy is down.
+
+Keep it enabled if your workflow runs `trellis provision`, or if your deploy hooks use
+Galaxy roles.
 
 #### `trellis-directory`
 Path to the Trellis project directory. This defaults to `trellis` to match the default directory structure of a project created with `trellis new`.

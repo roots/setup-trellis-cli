@@ -44,6 +44,7 @@ jobs:
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
         ansible-vault-password: ${{ secrets.ANSIBLE_VAULT_PASSWORD }}
+        galaxy-install: false # not needed for deploys
     - name: Deploy
       run: trellis deploy production
       working-directory: trellis
